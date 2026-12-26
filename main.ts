@@ -1,8 +1,8 @@
 import fs from "node:fs";
 const [name] = fs.readdirSync("/input");
-const rows = fs.readFileSync("/input/" + name, "utf8").split("\n");
-if (!rows.at(-1)) rows.pop();
+const list = fs.readFileSync("/input/" + name, "utf8").split("\n");
+if (!list.at(-1)) list.pop();
 fs.writeFileSync(
   "/output/" + name.replace(".in", ".out"),
-  rows.map((line) => [...line].reverse().join("") + "\n").join(""),
+  list.map((line) => [...line].reverse().join("") + "\n").join(""),
 );
